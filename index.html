@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Final Exam Practice</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Outfit:wght@600;800&display=swap">
+<style>
+
+/* Layout: one centered reading column, two tabs, questions as a quiet list */
+:root{--bg:#f4f5f2;--card:#ffffff;--ink:#1d2421;--muted:#5b6661;--line:#dde2de;--accent:#2e6a57;--accent-ink:#ffffff;--soft:#e6efeb;--good:#1d7a48;--good-bg:#e3f3e9;--bad:#b3261e;--bad-bg:#fbe8e6;--hl:#fff1bf;
+--display:"Outfit",system-ui,sans-serif;--body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#131816;--card:#1b2220;--ink:#e6ebe8;--muted:#9fb0a8;--line:#2e3834;--accent:#7cc7ad;--accent-ink:#0d1714;--soft:#20302a;--good:#74d39d;--good-bg:#173224;--bad:#ff8a80;--bad-bg:#3a1d1b;--hl:#4a4224;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131816;--card:#1b2220;--ink:#e6ebe8;--muted:#9fb0a8;--line:#2e3834;--accent:#7cc7ad;--accent-ink:#0d1714;--soft:#20302a;--good:#74d39d;--good-bg:#173224;--bad:#ff8a80;--bad-bg:#3a1d1b;--hl:#4a4224;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font:800 clamp(1.6rem,4vw,2.1rem)/1.15 var(--display);margin:4px 0 6px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 18px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:22px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding-top:6px}
+.tabs button{font:600 1rem var(--body);background:none;border:none;border-bottom:3px solid transparent;color:var(--muted);padding:10px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs button:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h2{font:600 1.3rem var(--display);margin:30px 0 10px;text-wrap:balance}
+h2:first-child{margin-top:0}
+h3{font:600 1.02rem var(--body);margin:18px 0 6px}
+p,li{max-width:68ch}
+ul{padding-left:1.2em;margin:6px 0}
+.ex{color:var(--muted)}
+.ex b{color:var(--ink);font-weight:600}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 3px}
+.ok{color:var(--good);font-weight:600}.no{color:var(--bad);font-weight:600}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:600}
+tr:last-child td{border-bottom:none}
+.letter{font:800 1.05rem var(--display);color:var(--accent);width:44px}
+.note{background:var(--soft);border-radius:10px;padding:10px 14px;margin:12px 0;max-width:68ch}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+.qt{font-weight:600;margin-bottom:8px}
+.qt .n{color:var(--accent);font-family:var(--display);margin-right:6px}
+.quote{display:block;font-weight:400;font-style:italic;color:var(--muted);margin-top:2px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:9px;margin:6px 0;cursor:pointer}
+.opt input{margin-top:6px;accent-color:var(--accent);flex:none}
+.opt .l{font-weight:700;min-width:1.2em}
+.done .opt{cursor:default}
+.opt.good{background:var(--good-bg);border-color:var(--good)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad)}
+.fb{display:none;margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--soft);font-size:.95rem}
+.done .fb{display:block}
+.fb .v{font-weight:700;margin-right:4px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.btn{font:700 1rem var(--body);padding:12px 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.warn{color:var(--bad);min-height:1.3em;margin:8px 0 0}
+.score{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.score.on{display:block}
+.score b{font:800 1.6rem var(--display)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font-size:.85rem;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.filters button{font:600 .88rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.tabs{overflow-x:auto}
+.tabs button{white-space:nowrap}
+.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 18px}
+.part>h2{margin-top:0}
+.step{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:22px 0 6px}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:8px 0}
+.vocab div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.vocab b{display:block}
+.vocab span{color:var(--muted);font-size:.93rem}
+.q{background:var(--bg)}
+.opt.locked{cursor:default}
+.fb{display:none;margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--soft);font-size:.95rem}
+.q.done .fb{display:block}
+.fb .v{font-weight:700;margin-right:4px}
+.tally{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.tally b{color:var(--ink)}
+.btn.small{padding:6px 12px;font-size:.9rem}
+audio{width:100%;margin:6px 0 10px}
+.passage p{max-width:70ch}
+.passage{border-left:4px solid var(--accent);padding-left:14px;margin:8px 0 14px}
+details{margin:0 0 12px}
+details summary{cursor:pointer;font:600 1.1rem var(--display);padding:10px 0}
+textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);line-height:1.6;resize:vertical}
+select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin:4px 0 12px}
+label.f{display:block;margin:12px 0 4px}
+.chk{list-style:none;padding:0}.chk li{padding:5px 0;border-bottom:1px solid var(--line)}
+.bandrow{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.bn{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 1rem var(--display);color:#fff}
+.b4{background:var(--good)}.b3{background:#3d7fb8}.b2{background:#c28a1c}.b1{background:var(--bad)}
+.muted{color:var(--muted);font-size:.93rem}
+.warn{color:var(--bad)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">College English</div>
+  <h1>Final Exam Practice</h1>
+  <p class="lead">Four parts: Listening, Reading, Grammar and Writing. Each answer is checked as soon as you choose it, with a short explanation.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-l" aria-selected="true">Listening</button>
+    <button role="tab" id="t-r" aria-selected="false">Reading</button>
+    <button role="tab" id="t-g" aria-selected="false">Grammar</button>
+    <button role="tab" id="t-w" aria-selected="false">Writing</button>
+  </div>
+
+  <section id="p-l" role="tabpanel">
+    <div class="part" id="L1"></div>
+    <div class="part" id="L2"></div>
+  </section>
+  <section id="p-r" role="tabpanel" hidden>
+    <div class="part" id="R1"></div>
+    <div class="part" id="R2"></div>
+  </section>
+  <section id="p-g" role="tabpanel" hidden>
+    <div class="part">
+      <h2>Grammar review</h2>
+      <details open><summary>Part 1 · Sentence types, OSASCOMP, reported speech &amp; parallelism</summary>
+    <h2>1. Sentence types</h2>
+    <p>There are four main sentence types, based on how many <b>independent clauses</b> (complete ideas) and <b>dependent clauses</b> they contain.</p>
+    <div class="tw"><table>
+      <tr><th>Type</th><th>Structure</th><th>Example</th></tr>
+      <tr><td><b>Simple</b></td><td>1 independent clause</td><td>The students studied English.</td></tr>
+      <tr><td><b>Compound</b></td><td>2+ independent clauses, joined by a FANBOYS conjunction (For, And, Nor, But, Or, Yet, So)</td><td>The students studied, <mark>and</mark> the teacher checked their work.</td></tr>
+      <tr><td><b>Complex</b></td><td>1 independent + 1+ dependent clause (because, although, when, while, if, since…)</td><td>The students studied <mark>because</mark> they had an examination.</td></tr>
+      <tr><td><b>Compound-complex</b></td><td>2+ independent + 1+ dependent clause</td><td><mark>Although</mark> it was raining, we went outside, <mark>and</mark> we played football.</td></tr>
+    </table></div>
+    <div class="note"><b>Watch out:</b> a phrase is not a clause. "after class", "before dinner", "near the intersection" have no subject + verb, so <i>I called my friend after class</i> is still a <b>simple</b> sentence. But "after <u>the meeting ended</u>" has a subject + verb, so it is a dependent clause.</div>
+
+    <h2>2. OSASCOMP (adjective order)</h2>
+    <p>When several adjectives come before a noun, they usually follow this order:</p>
+    <div class="tw"><table>
+      <tr><th class="letter">Order</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td class="letter">O</td><td>Opinion</td><td>beautiful, lovely, cute, expensive, comfortable</td></tr>
+      <tr><td class="letter">S</td><td>Size</td><td>small, large, little, long</td></tr>
+      <tr><td class="letter">A</td><td>Age</td><td>old, new, modern</td></tr>
+      <tr><td class="letter">S</td><td>Shape</td><td>round, square</td></tr>
+      <tr><td class="letter">C</td><td>Color</td><td>red, black, white</td></tr>
+      <tr><td class="letter">O</td><td>Origin</td><td>Japanese, Italian</td></tr>
+      <tr><td class="letter">M</td><td>Material</td><td>wooden, leather, cotton, gold, brick, metal</td></tr>
+      <tr><td class="letter">P</td><td>Purpose</td><td>cooking (pot), sleeping (bag)</td></tr>
+    </table></div>
+    <p class="ex"><span class="ok">✓</span> <b>A beautiful small old wooden box.</b> &nbsp; <span class="no">✗</span> A wooden old beautiful small box.</p>
+    <p>Not every noun needs all eight categories; just keep the ones you use in this order.</p>
+
+    <h2>3. Reported speech</h2>
+    <p><b>Direct speech</b> repeats the exact words in quotation marks: <i>She said, "I am tired."</i><br><b>Indirect speech</b> reports the message without quotation marks, so pronouns, tenses and time words may change: <i>She said that she was tired.</i></p>
+    <h3>Rule for this practice</h3>
+    <ul>
+      <li>Reporting verb in the <b>present</b> (<i>says</i>) → <b>keep</b> the original tense: <i>He says, "I am busy."</i> → He says that he <mark>is</mark> busy.</li>
+      <li>Reporting verb in the <b>past</b> (<i>said</i>) → <b>shift the tense back</b> (backshift): <i>He said, "I am busy."</i> → He said that he <mark>was</mark> busy.</li>
+      <li>Exception: a <b>universal truth</b> keeps the present tense: The teacher said that the Earth <mark>revolves</mark> around the Sun.</li>
+      <li>Do not change the reporting verb itself: if the sentence says <i>says</i>, report with <i>says</i>; if it says <i>said</i>, report with <i>said</i>.</li>
+    </ul>
+    <h3>Common tense changes (after "said")</h3>
+    <div class="tw"><table>
+      <tr><th>Direct speech</th><th>Indirect speech</th></tr>
+      <tr><td>Simple present: "I work"</td><td>Simple past: he worked</td></tr>
+      <tr><td>Present continuous: "I am studying"</td><td>Past continuous: he was studying</td></tr>
+      <tr><td>Simple past: "I finished"</td><td>Past perfect: he had finished</td></tr>
+      <tr><td>Present perfect: "I have finished"</td><td>Past perfect: he had finished</td></tr>
+      <tr><td>will / can / may</td><td>would / could / might</td></tr>
+      <tr><td>must</td><td>had to</td></tr>
+      <tr><td>should, could, would, might</td><td>no change</td></tr>
+      <tr><td>don't / doesn't + verb</td><td>didn't + base verb</td></tr>
+    </table></div>
+    <h3>Other changes</h3>
+    <ul>
+      <li><b>Pronouns</b> follow the reporter's point of view: Anna said, "I will call <u>you</u>" → Anna said that <u>she</u> would call <u>me</u>.</li>
+      <li><b>Time and place</b>: tomorrow → the next day; here → there; today → that day.</li>
+      <li>After a modal, always use the <b>base verb</b>: could swim, had to practice, should wear (never *should wore*).</li>
+    </ul>
+
+    <h2>4. Parallelism</h2>
+    <p>Items in a list (or connected ideas) should have the <b>same grammatical form</b>. It makes sentences clear and balanced.</p>
+    <div class="tw"><table>
+      <tr><th>Form</th><th>✓ Parallel</th><th>✗ Not parallel</th></tr>
+      <tr><td>-ing forms</td><td>She enjoys reading, swimming, and cycling.</td><td>…reading, swimming, and <u>to cycle</u>.</td></tr>
+      <tr><td>Infinitives</td><td>He wants to study, to work, and to travel.</td><td>…to study, <u>working</u>, and to travel.</td></tr>
+      <tr><td>Adjectives</td><td>She is intelligent, creative, and hardworking.</td><td>…creative, and <u>works hard</u>.</td></tr>
+      <tr><td>Nouns</td><td>The job requires patience, creativity, and responsibility.</td><td>…creativity, and <u>being responsible</u>.</td></tr>
+    </table></div>
+    <div class="note"><b>Shared "to":</b> with infinitives you may write "to" once and share it: <i>to write, speak, and read</i> is parallel, just like <i>to write, to speak, and to read</i>. Mixing the two patterns with an -ing form (<i>to write, to speak, and reading</i>) is not.</div>
+    </details>
+      <details><summary>Part 2 · Relative, noun &amp; adverb clauses and conditionals</summary>    <h2>1. Relative clauses</h2>
+    <p>A relative clause gives more information about a noun (a person, place, thing or animal). It starts with a relative pronoun or adverb that <b>replaces</b> that noun inside the clause.</p>
+    <div class="tw"><table>
+      <tr><th>Word</th><th>Use</th><th>Example</th></tr>
+      <tr><td><b>who</b></td><td>people (subject)</td><td>The girl <mark>who</mark> won is my sister.</td></tr>
+      <tr><td><b>whom</b></td><td>people (object, or after a preposition)</td><td>The man <mark>whom</mark> I met was friendly. / The woman to <mark>whom</mark> I spoke…</td></tr>
+      <tr><td><b>whose</b></td><td>possession: always followed by a noun</td><td>The student <mark>whose bag</mark> is missing is here.</td></tr>
+      <tr><td><b>which</b></td><td>things and animals</td><td>The book <mark>which</mark> I bought is interesting.</td></tr>
+      <tr><td><b>that</b></td><td>people or things (defining clauses)</td><td>The movie <mark>that</mark> we watched was great.</td></tr>
+      <tr><td><b>where</b></td><td>places (= in/at which)</td><td>This is the house <mark>where</mark> I grew up.</td></tr>
+    </table></div>
+    <div class="note"><b>Quick test:</b> look at the word right after the gap. A noun (laptop, car, paintings) → <b>whose</b>. A full clause about a place (we had dinner, my grandparents live) → <b>where</b>. A verb (lives, won, teaches) → <b>who</b> for people, <b>which/that</b> for things.</div>
+
+    <h2>2. Noun clauses</h2>
+    <p>A noun clause does the job of a noun: it can be the <b>subject</b>, the <b>object</b> or a complement of a sentence.</p>
+    <div class="tw"><table>
+      <tr><th>Word</th><th>Example</th></tr>
+      <tr><td>that</td><td>I believe <mark>that she is honest</mark>.</td></tr>
+      <tr><td>what</td><td>I don't know <mark>what he wants</mark>. / <mark>What he said</mark> surprised everyone. (subject)</td></tr>
+      <tr><td>who</td><td><mark>Who she is</mark> remains a mystery.</td></tr>
+      <tr><td>where / when / why / how</td><td>Tell me <mark>where you live</mark>. / I understand <mark>why she left</mark>. / He explained <mark>how the machine works</mark>.</td></tr>
+      <tr><td>whether / if</td><td>I don't know <mark>whether he will come</mark>.</td></tr>
+    </table></div>
+    <div class="note"><b>Word order:</b> a noun clause uses statement order, not question order: <i>Can you tell me where the bank <u>is</u>?</i> (not <i>where is the bank</i>).</div>
+
+    <h2>3. Adverb clauses</h2>
+    <p>An adverb clause is a dependent clause that adds information about time, reason, condition or contrast. It cannot stand alone; it needs an independent clause.</p>
+    <div class="tw"><table>
+      <tr><th>Function</th><th>Conjunctions</th><th>Example</th></tr>
+      <tr><td>Time</td><td>when, before, after, while, until, as soon as</td><td>Call me <mark>when</mark> you arrive.</td></tr>
+      <tr><td>Reason</td><td>because, since, as</td><td>I stayed home <mark>because</mark> I was sick.</td></tr>
+      <tr><td>Condition</td><td>if, unless (= if … not)</td><td>We will go <mark>if</mark> it stops raining. / You can't enter <mark>unless</mark> you have an ID.</td></tr>
+      <tr><td>Contrast</td><td>although, even though</td><td><mark>Although</mark> it was late, she continued working.</td></tr>
+    </table></div>
+    <div class="note"><b>Choose by meaning.</b> Read both clauses and ask how they relate: does one happen at the same time or after the other (time), cause it (reason), depend on it (condition), or go against what you expect (contrast)?</div>
+
+    <h2>4. Conditional sentences</h2>
+    <div class="tw"><table>
+      <tr><th>Type</th><th>If clause</th><th>Main clause</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td><b>0</b></td><td>simple present</td><td>simple present</td><td>general truths, scientific facts</td><td>If you heat ice, it <mark>melts</mark>.</td></tr>
+      <tr><td><b>1</b></td><td>simple present</td><td>will + V1</td><td>real possibility (present/future)</td><td>If I study hard, I <mark>will pass</mark>.</td></tr>
+      <tr><td><b>2</b></td><td>simple past</td><td>would + V1</td><td>imaginary present/future</td><td>If I had more money, I <mark>would buy</mark> a car.</td></tr>
+      <tr><td><b>3</b></td><td>past perfect (had + V3)</td><td>would have + V3</td><td>imaginary past (regret)</td><td>If I had studied harder, I <mark>would have passed</mark>.</td></tr>
+    </table></div>
+    <ul>
+      <li>Type 2 means the condition is not true now: <i>If I had more money…</i> = I don't have enough money.</li>
+      <li>Type 3 means the condition did not happen: <i>If I had studied harder…</i> = I didn't study hard enough.</li>
+      <li><b>could / might</b> can replace would: <i>We could have won if our best player hadn't been injured.</i></li>
+      <li>In Type 2, use <b>were</b> for all subjects in formal hypotheticals: <i>If I were you…</i></li>
+      <li>Don't put <b>will</b> right after <i>if</i> in Type 1. Use a comma when the if-clause comes first.</li>
+    </ul>
+    </details>
+    </div>
+    <div class="part">
+      <h2>Grammar practice · 100 questions</h2>
+      <div id="G"></div>
+    </div>
+  </section>
+  <section id="p-w" role="tabpanel" hidden>
+    <div class="part">
+      <h2>Writing · Persuasive essay</h2>
+      <p>Write a <b>persuasive essay of three paragraphs</b>. Choose <b>one</b> topic.</p>
+      <ul>
+        <li>Write <b>at least 15 sentences</b>.</li>
+        <li>Use a 3-paragraph structure: <b>introduction – body – conclusion</b>.</li>
+        <li>Use <b>proper paragraph structure</b>: start each paragraph on a new line (press Enter).</li>
+      </ul>
+      <label class="f" for="wTopic"><b>Topic</b></label>
+      <select id="wTopic">
+        <option value="m">Marketing: Should brands prioritize influencers over traditional advertising?</option>
+        <option value="e">Environment: Should governments fine companies for greenwashing?</option>
+        <option value="t">Global Trade: Should Indonesia prioritize domestic industries over international trade rules?</option>
+      </select>
+      <details><summary>How to build each paragraph</summary>
+        <div class="tw"><table>
+          <tr><th>Paragraph</th><th>What to include</th></tr>
+          <tr><td><b>1. Introduction</b></td><td>A hook (a fact, question or situation) → background on the issue → your <b>thesis</b>: a clear position (e.g. <i>"Governments should fine companies for greenwashing because…"</i>).</td></tr>
+          <tr><td><b>2. Body</b></td><td>A topic sentence → reason 1 with an example or evidence → reason 2 with an example → answer an opposing view (<i>"Some people argue…; however…"</i>) → a sentence linking back to your thesis.</td></tr>
+          <tr><td><b>3. Conclusion</b></td><td>Start with a closing signal (<i>In conclusion / To sum up</i>) → restate your position in new words → summarize your reasons → end with a recommendation or call to action.</td></tr>
+        </table></div>
+      </details>
+      <label class="f" for="wText"><b>Your essay</b></label>
+      <textarea id="wText" rows="16" placeholder="Write your essay here. Press Enter to start a new paragraph."></textarea>
+      <div class="tally" id="wCount"></div>
+      <div class="bar"><button class="btn primary" id="wCheck" type="button">Check my essay</button><button class="btn" id="wClear" type="button">Clear</button></div>
+      <div id="wOut"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const D={"V": [[["Etymology", "the origin and history of a word"], ["Imitation", "a copy of something real"], ["Pharmacological", "related to drugs and how they act on the body"], ["Alleviate", "to make pain or a problem less severe"], ["Suggestion", "an idea put into someone's mind that can affect how they feel"], ["Practitioners", "people who work in a profession, such as doctors"], ["Reassurance", "words or actions that make someone less worried"], ["Recovery", "the process of becoming healthy again"], ["Persistent", "continuing for a long time"], ["Ailment", "a minor illness"], ["Self-limiting", "(of an illness) ending on its own without treatment"], ["Unverified", "not yet checked or proven"], ["Psychological", "related to the mind and feelings"], ["Confidence", "a strong belief that something will work"], ["Beneficial", "helpful; having a good effect"], ["Maximizing", "making something as large or effective as possible"], ["Oppose", "to be against something"], ["Paramount", "most important"], ["Dilemma", "a difficult choice between two options"], ["Legitimacy", "the quality of being fair, acceptable or lawful"], ["Discretionary", "decided by someone's own judgment; optional"], ["Misinformation", "false or wrong information"], ["Aggressive", "very strong or forceful (e.g. aggressive treatment)"], ["Retrospect", "looking back at something in the past"], ["Malpractice", "careless or wrong work by a professional, such as a doctor"]], [["Downturn", "a drop in business or economic activity"], ["Unemployment", "the state of having no job"], ["Dramatically", "very greatly and suddenly"], ["Inadequate", "not enough or not good enough"], ["Securities", "investments such as stocks and bonds"], ["Inflated", "raised higher than the real value"], ["Artificially", "in a way that is not natural; forced"], ["Oversight", "supervision to check that rules are followed"], ["Disclose", "to reveal or make information known"], ["Stable", "steady; not changing much"], ["Insolvent", "unable to pay one's debts"], ["Reimburse", "to pay money back to someone"], ["Depositor", "a person who puts money into a bank"], ["Institution", "a large organization, such as a bank"], ["Negotiate", "to discuss in order to reach an agreement"], ["Dismiss", "to reject or not take seriously"], ["Compensation", "money paid to someone for a loss or harm"], ["Regulation", "an official rule"], ["Recovery", "a return to normal economic conditions"], ["Demand", "how much people want to buy something"], ["Expansion", "growth; becoming bigger"], ["Premium", "money paid regularly for insurance"], ["Financial", "related to money"], ["Enforce", "to make people obey a rule or law"], ["Vulnerable", "easily harmed or hurt"]], [["Proximity", "nearness; being close"], ["Distinctive", "easy to recognize; special"], ["Celestial", "in the sky or outer space"], ["Elliptical", "oval-shaped"], ["Glare", "very strong, bright light"], ["Astronomers", "scientists who study space"], ["Lunar", "related to the Moon"], ["Maria", "the dark, flat areas on the Moon (Latin for \"seas\")"], ["Extraterrestrial", "from outside the Earth"], ["Organisms", "living things"], ["Resources", "useful materials, such as water or minerals"], ["Permanently", "all the time; forever"], ["Shadowed", "kept in darkness"], ["Preserve", "to keep something safe or unchanged"], ["Favorable", "good or suitable"], ["Interference", "something that disturbs or blocks"], ["Expedition", "an organized journey for a purpose"], ["Vegetation", "plants"], ["Barren", "empty, with no plants or life"], ["Formations", "shapes or structures, e.g. in rock"], ["Assumptions", "beliefs accepted without proof"], ["Orbiters", "spacecraft that circle a planet or moon"], ["Ultraviolet", "invisible radiation from the Sun that can harm living things"], ["Conclusive", "clearly proving something; final"], ["Significant", "important"]], [["Gathered", "came together in one place"], ["Materials", "things used to make something, such as fabric"], ["Generation", "all the people born around the same time"], ["Expression", "a way of showing feelings or ideas"], ["Leftover", "remaining after the rest has been used"], ["Sections", "parts or pieces"], ["Filling", "soft material put inside something"], ["Responsible", "careful and sensible"], ["Expanded", "grew larger"], ["Technique", "a way of doing something"], ["Appliqué", "sewing cut fabric shapes onto a larger piece"], ["Elaborate", "detailed and complicated"], ["Compositions", "arrangements of parts in a design"], ["Recognized", "accepted as valuable or important"], ["Tradition", "a custom passed down over time"], ["Decorated", "made more beautiful"], ["Symbols", "signs or images that stand for ideas"], ["Identity", "who a person or group is"], ["Historians", "people who study history"], ["Evidence", "facts that show something is true"], ["Geometric", "using regular shapes such as squares and triangles"], ["Luxurious", "expensive and of high quality"], ["Embroidery", "decorative sewing with thread"], ["Exhibitions", "public shows of art or objects"], ["Preservation", "keeping something safe for the future"]]], "L": [[["What is the main purpose of guided imagery in health care?", ["To replace medical procedures.", "To help patients manage stress.", "To provide stronger medication.", "To diagnose serious illnesses."], 1, "Guided imagery is presented as a way to help patients cope with stress and anxiety. It supports treatment; it does not replace procedures, give medicine, or diagnose illness."], ["According to the text, what may influence a patient's response to guided imagery?", ["The length of the hospital stay.", "The number of medical procedures.", "The patient's beliefs and confidence.", "The availability of different medicines."], 2, "The response depends on psychological factors: what the patient believes and how confident they are that it will help."], ["What do researchers caution against when interpreting guided imagery studies?", ["Treating early findings as final proof.", "Studying patients with long-term illnesses.", "Comparing different medical procedures.", "Examining changes in patient anxiety."], 0, "Early results are still limited or unverified, so they should not be treated as conclusive proof."], ["Why can misinformation about guided imagery be harmful?", ["It increases the number of hospital visits.", "It makes medical procedures more expensive.", "It prevents patients from discussing discomfort.", "It may cause patients to refuse effective treatment."], 3, "If patients believe false claims, they may choose the technique instead of treatment that actually works."], ["What should practitioners do before using guided imagery in research?", ["Guarantee that the technique will work.", "Explain the procedure and obtain informed consent.", "Stop patients from receiving other treatments.", "Ask patients to avoid discussing their concerns."], 1, "Ethical research requires explaining the procedure and getting the patient's informed consent. Practitioners cannot guarantee results."]], [["Why were consumers vulnerable to misleading business practices?", ["They had limited product information.", "They preferred cheaper products.", "They avoided unfamiliar businesses.", "They rarely purchased household goods."], 0, "Without enough information about products, consumers could not tell when a business was misleading them."], ["What could happen when food and medicine were not properly tested?", ["Production costs could increase.", "Customers might stop comparing products.", "Consumers could face health problems.", "Manufacturers could lose advertising opportunities."], 2, "Untested food and medicine can be unsafe, so the main risk is to consumers' health."], ["How do product labeling requirements help consumers?", ["They make products cheaper.", "They provide information for safer choices.", "They reduce the number of manufacturers.", "They guarantee that every product works."], 1, "Labels give consumers information so they can make safer choices. They do not lower prices or guarantee that a product works."], ["Why might unclear loan conditions create financial difficulties?", ["Borrowers may accumulate debt they cannot repay.", "Banks may stop offering financial services.", "Customers may avoid purchasing household goods.", "Lenders may increase their employees' wages."], 0, "If borrowers do not understand the loan terms, they may build up debt they cannot pay back."], ["What challenge do governments face when enforcing consumer protection regulations?", ["Encouraging customers to borrow more money.", "Helping businesses avoid product inspections.", "Removing all costs from business operations.", "Protecting consumers while limiting business burdens."], 3, "Governments must balance two goals: protecting consumers without putting too many costs or rules on businesses."]]], "R": [[["Why has the Moon been easier for humans to study directly than other celestial bodies?", ["It has a warmer surface than other planets.", "It is relatively close to Earth.", "It has a thicker atmosphere than Earth.", "It produces more light than other bodies."], 1, "Paragraph 1: \"Because of its proximity to Earth, it is the only celestial body beyond our planet that people have visited.\""], ["What does the naming of the lunar maria demonstrate about early observations?", ["Scientific names always describe actual conditions.", "Early astronomers had explored the lunar surface.", "Some descriptions were based on visual similarities.", "Researchers had already confirmed the presence of water."], 2, "Paragraph 2: observers thought the dark areas were seas \"because they resembled large bodies of water\", although they contain no water. The name came from how they looked."], ["Why are permanently shadowed craters important for future lunar exploration?", ["They may contain ice that can support missions.", "They receive more sunlight than other regions.", "They provide natural protection from all radiation.", "They contain conditions suitable for growing plants."], 0, "Paragraph 3: shadowed craters \"could preserve ice\", which could provide drinking water and materials for fuel for future exploration."], ["What was the main contribution of the Apollo 11 expedition to scientific understanding?", ["It confirmed that the Moon once had oceans.", "It discovered evidence of extraterrestrial organisms.", "It proved that lunar vegetation existed.", "It provided physical samples for scientific analysis."], 3, "Paragraph 4: the crew \"collected rock and soil samples\", and laboratory analysis of them corrected earlier assumptions. The other options contradict the text."], ["What can be inferred from the continued use of orbiters and robotic vehicles?", ["Earlier missions had answered every research question.", "Further exploration is needed to understand the Moon.", "Human exploration is no longer scientifically useful.", "Lunar resources are already sufficient for permanent settlement."], 1, "Paragraph 5: interest \"continued\" and later missions kept measuring the surface, which shows that many questions are still open."]], [["What can be inferred about the role of early quilting gatherings in families and communities?", ["They mainly provided opportunities to sell handmade products.", "They replaced the need for formal education.", "They helped people share knowledge and maintain relationships.", "They encouraged families to purchase expensive fabrics."], 2, "Paragraph 1: the gatherings \"helped strengthen social bonds\" and allowed \"knowledge to pass from one generation to another\"."], ["How did the use of leftover fabric benefit households?", ["It reduced the need to purchase new materials.", "It allowed families to produce larger quantities of clothing.", "It made blankets more expensive to produce.", "It encouraged people to use decorative fabrics."], 0, "Paragraph 2: reusing leftover cloth helped families make useful items \"without buying large amounts of new material\"."], ["What was one important effect of improvements in sewing equipment?", ["Quilters stopped using traditional patterns.", "Decorative techniques became less popular.", "Handmade quilts became less valuable.", "More detailed designs became easier to complete."], 3, "Paragraph 3: better equipment \"made some tasks faster, allowing makers to complete more complicated designs\"."], ["Why are Baltimore Album quilts useful to historians today?", ["They explain how sewing machines developed.", "They preserve information about people and communities.", "They show the cost of different fabrics.", "They describe the process of producing textile materials."], 1, "Paragraph 4: the quilts \"preserved names and memories\" and give information about relationships, events and community identity."], ["What does the popularity of crazy quilts and public exhibitions suggest about quilting in the nineteenth century?", ["Quilting became limited to household activities.", "Women stopped sharing traditional techniques.", "Quilting developed into a form of artistic expression.", "Quilters preferred using only simple fabric patterns."], 2, "Paragraph 5: crazy quilts let makers \"display individual artistic choices\", and exhibitions gave artisans public recognition, so quilting had become an art form."]]], "P": [["The Moon has fascinated people for thousands of years and remains an important subject of scientific investigation. Because of its proximity to Earth, it is the only celestial body beyond our planet that people have visited. Its distinctive surface can be seen without a telescope, although visible details change with weather and the Moon’s position. Like other objects in space, the Moon follows an elliptical orbit. When it is close to Earth, it may appear slightly larger and brighter. At other times, clouds, distance, and the Sun’s glare can make observations difficult. These changes have encouraged people to study the Moon’s physical characteristics.", "For centuries, people have tried to explain the unusual marks on the lunar surface. Before modern spacecraft existed, astronomers used telescopes to examine the Moon. Some observers believed its dark areas were seas because they resembled large bodies of water. These areas were later named maria, a Latin word for seas, although they contain no liquid water. The names remained even after scientists understood their true nature. As instruments improved, researchers observed more details and developed explanations based on evidence rather than appearance. Their work also inspired stories about possible life beyond Earth, although there was no reliable evidence of extraterrestrial organisms on the Moon.", "The possibility of finding resources on the Moon also attracted scientific attention. Observers noticed bright regions near its poles and wondered whether they contained frozen water. Later studies suggested that some permanently shadowed craters could preserve ice because sunlight never reaches their deepest areas. Water is important for living organisms, but it could also support future exploration by providing drinking water and materials for fuel. Scientists therefore needed to determine whether ice was present and how much could be collected. The Moon’s surface seemed favorable for some research because it has almost no atmosphere, allowing instruments to observe space with less interference. However, this lack of protection creates serious challenges for visitors.", "A major change in scientific understanding came in 1969, when the Apollo 11 expedition landed astronauts on the Moon. The crew collected rock and soil samples and brought them to Earth. These materials showed that the dark lunar plains were not oceans and that the surface had been shaped by impacts and volcanic activity. Scientists found no evidence of vegetation, flowing water, or an advanced civilization. The landscape was dry and barren, with craters and mountains. Some formations that looked smooth from Earth were covered with fine dust and broken rocks. Laboratory analysis helped researchers identify the materials and reject earlier assumptions. The mission demonstrated that direct observation and physical samples could provide stronger conclusions than distant interpretations.", "Despite these findings, interest in the Moon continued. Later missions used orbiters, landers, and robotic vehicles to examine its surface. Instruments measured temperature, radiation, and minerals over several years and across several different lunar regions. Researchers investigated whether lunar resources could support longer visits. The lack of a thick atmosphere means the surface receives harmful ultraviolet radiation and experiences extreme temperature changes. These conditions make long-term human activity difficult, so future missions will need shelters and reliable equipment for future scientific planning. Scientists continue to study the polar regions because evidence of water ice could influence the location of future bases.", "Although no conclusive evidence of life has been found on the Moon, its scientific value remains significant. It provides clues about the early solar system and helps researchers understand how planets develop. The Moon is also a useful place to test technologies before missions travel farther into space. Each expedition adds information, sometimes confirming earlier explanations and sometimes changing them. Ultimately, lunar research shows that scientific knowledge develops through observation, improved instruments, and evidence. New discoveries may challenge expectations but can lead to more accurate explanations."], ["Community quilting has played an important role in the history of many societies. In parts of Europe and North America, families once gathered to sew blankets for everyday use, especially during colder months. These gatherings often involved neighbors sharing materials, discussing local events, and teaching children basic sewing skills. The practice helped strengthen social bonds and allowed knowledge to pass from one generation to another. Although quilting was mainly associated with household work, it gradually became a form of creative expression and a way to preserve local traditions.", "In earlier periods, fabric was often expensive, so people tried to use every available piece. They collected leftover cloth from worn clothing and cut it into smaller sections to create patchwork designs. The pieces were arranged in repeated patterns and joined together to form a strong outer layer. A soft filling, commonly made from wool or cotton, was placed between the top and the backing to provide warmth. This method reduced waste and helped families produce useful household items without buying large amounts of new material. It also demonstrated how practical skills could support responsible consumption long before sustainability became a popular concern.", "As textile production expanded during the nineteenth century, a wider range of fabrics became available. This development encouraged quilters to experiment with color, texture, and more detailed decoration. One technique that gained popularity was appliqué, in which pieces of fabric were cut into shapes and stitched onto a larger background. Flowers, leaves, birds, and other images could be added to create elaborate compositions. Improvements in sewing equipment also made some tasks faster, allowing makers to complete more complicated designs. Quilting therefore developed beyond a basic household activity and became an increasingly recognized craft.", "In some communities, quilts also recorded personal and local history. A well-known example was the Baltimore Album tradition, which became popular in the middle of the nineteenth century. Its quilts often contained separate blocks decorated with flowers, animals, buildings, or national symbols. Makers sometimes signed their work or included short messages and verses for family members and friends. These details provided information about relationships, important events, and community identity. Because the objects preserved names and memories, they can help historians understand everyday life in the past. Quilts were not formal historical documents, but their designs and written contributions offered valuable evidence about the people who made and received them.", "Later in the nineteenth century, some quilters moved away from regular geometric patterns. They began producing crazy quilts, which combined pieces of different shapes, sizes, and textures. These designs often included luxurious materials such as silk and velvet alongside wool and cotton. Decorative embroidery covered the seams and added further detail. The style allowed makers to use unusual fabric combinations and display individual artistic choices. Women's magazines published patterns and advice, helping readers learn new methods. Public exhibitions also gave artisans opportunities to present their work, compare techniques, and gain recognition beyond their local communities.", "Today, traditional quilting continues. Some groups maintain older methods, while others combine hand sewing with modern machines and contemporary designs. Workshops and community projects help beginners learn techniques while encouraging experienced makers to share their knowledge. Quilting can also support environmental awareness when people reuse old clothing or unwanted fabric instead of throwing it away. These activities connect practical production with creativity, cooperation, and cultural preservation.", "The history of quilting shows that an ordinary household practice can develop into an important cultural activity. Reusing materials can reduce waste, shared learning can strengthen communities, and handmade objects can preserve stories that might otherwise be forgotten. Although tools, materials, and styles have changed over time, the central value of cooperation remains. Quilting demonstrates how local traditions can adapt to new conditions while continuing to connect people with their history and with one another."]], "G": [["______ the company reduced its plastic packaging, its sales increased.", ["Additionally", "After", "During", "Hence"], 1, "Time: the packaging was reduced first, then sales rose. Hence and Additionally link sentences, not clauses; During needs a noun."], ["The project could have finished earlier if the team ______ the tasks more carefully.", ["organized", "had organized", "organizes", "would organize"], 1, "Third conditional (could have finished): the if-clause needs the past perfect, had organized."], ["“Sorry, I lost your book,” Ana said. → Ana ______ for losing my book.", ["promised", "complained", "suggested", "apologized"], 3, "\"Sorry, I…\" is an apology: apologize for + -ing."], ["If Indonesia ______ more processing plants, it will earn more from nickel exports.", ["had built", "builds", "would build", "built"], 1, "First conditional (will earn): the if-clause uses the simple present, builds."], ["______ participant received a certificate after completing the training.", ["Several", "Much", "Both", "Every"], 3, "Every + singular noun (participant). Both and Several need plural nouns; Much is for uncountable nouns."], ["“I have visited Bali twice,” Tom said. → Tom said that he ______ Bali twice.", ["has visited", "had visited", "visits", "was visit"], 1, "After said, present perfect (have visited) becomes past perfect (had visited)."], ["Learning a local language is not only useful but also ______.", ["it is enjoyable", "enjoying", "to enjoy", "enjoyable"], 3, "Not only useful but also enjoyable: both parts are adjectives."], ["“The festival, which starts on Friday, attracts thousands of tourists.” This sentence is ______.", ["simple", "complex", "compound", "compound-complex"], 1, "One independent clause plus a relative clause (which starts on Friday), so it is complex."], ["The new policy aims to reduce waste, protect rivers, and ______.", ["create green jobs", "the creation of green jobs", "creating green jobs", "to create green jobs"], 0, "Parallel base verbs after \"to\": reduce, protect, create."], ["Our volunteers cleaned the beach, sorted the rubbish, and ______ the plastic.", ["recycling", "recycled", "to recycle", "were recycle"], 1, "Parallel past verbs: cleaned, sorted, recycled."], ["“I am writing my thesis,” Dina said. → Dina said that she ______ her thesis.", ["was writing", "has written", "had written", "is writing"], 0, "After said, am writing (present continuous) becomes was writing."], ["“Did you finish the project yesterday?” the lecturer asked. → The lecturer asked if we ______.", ["finished the project before", "have finished the project the following day", "had finished the project the day before", "did finish the project yesterday"], 2, "Did finish becomes had finished, and yesterday becomes the day before."], ["The company purchased ______ containers for its new product line.", ["glass large three rectangular", "large glass rectangular three", "rectangular three glass large", "three large rectangular glass"], 3, "Number → size (large) → shape (rectangular) → material (glass)."], ["The hikers need ______ boots for the mountain trail.", ["brown hiking comfortable leather", "comfortable brown leather hiking", "hiking brown leather comfortable", "leather comfortable hiking brown"], 1, "Opinion (comfortable) → color (brown) → material (leather) → purpose (hiking)."], ["“You should check the information before sharing it,” the teacher said. → The teacher ______ us to check the information before sharing it.", ["denied", "admitted", "suggested", "advised"], 3, "\"You should…\" is advice: advise someone to do something. Suggest cannot take \"us to\"."], ["“Don’t touch the exhibits,” the guide told us. → The guide told us ______ the exhibits.", ["not to touch", "don’t touch", "not touching", "to not touched"], 0, "A negative command (Don't…) is reported as told + not to + verb."], ["______ the company says about its products is not always true.", ["What", "Which", "Who", "It"], 0, "\"What the company says\" is a noun clause used as the subject (= the thing that)."], ["“The workers completed the repairs, but the manager requested another inspection.” This sentence is ______.", ["simple", "compound", "compound-complex", "complex"], 1, "Two independent clauses joined by but, so it is compound."], ["He wore a ______ jacket to the graduation ceremony.", ["black smart woolen new", "woolen new smart black", "new black smart woolen", "smart new black woolen"], 3, "Opinion (smart) → age (new) → color (black) → material (woolen)."], ["Which sentence uses parallel structure?", ["The campaign focuses on reducing waste, saving energy, and water conservation.", "The campaign focuses on reducing waste, energy savings, and conserving water.", "The campaign focuses on waste reduction, saving energy, and to conserve water.", "The campaign focuses on reducing waste, saving energy, and conserving water."], 3, "Three -ing forms: reducing, saving, conserving."], ["Which sentence uses the correct adjective order?", ["She wore an elegant blue cotton dress.", "She wore a cotton elegant blue dress.", "She wore a blue cotton elegant dress.", "She wore an elegant cotton blue dress."], 0, "Opinion (elegant) → color (blue) → material (cotton)."], ["______ the rain stopped, the villagers began repairing the bridge.", ["Whereas", "Despite", "Once", "Unless"], 2, "Time: once = as soon as. Despite needs a noun; Whereas and Unless don't fit the meaning."], ["______ group presented a different article, so every topic was covered.", ["Both", "All", "Each", "Many"], 2, "Each + singular noun; each group presented a different article."], ["The program aims to improve literacy, support local teachers, and ______.", ["develop digital skills", "to developing digital skills", "developing digital skills", "the development of digital skills"], 0, "Parallel base verbs sharing \"to\": improve, support, develop."], ["______ the government introduced stricter regulations, several factories improved their waste management.", ["Despite", "Moreover", "Therefore", "After"], 3, "Time: the new rules came first, then factories improved. Despite needs a noun; Therefore and Moreover link sentences."], ["“Let’s use recycled materials for the packaging,” the manager said. → The manager ______ using recycled materials.", ["denied", "warned", "suggested", "apologized"], 2, "\"Let's…\" is a suggestion: suggest + -ing."], ["Which sentence is a second conditional?", ["If you heat ice in a pan, it melts quickly.", "If it rains tomorrow, we will stay inside.", "If we had more time, we would visit Kyoto.", "If they had left early, they would have caught the train."], 2, "Second conditional: if + past (had), would + base verb (would visit)."], ["If the company had checked its green claims, it ______ the fine.", ["will have been avoided", "would avoid", "had avoided", "would have avoided"], 3, "Third conditional (had checked): would have + V3 (would have avoided)."], ["The new system is not only efficient but also ______.", ["affordable", "it is affordable", "to afford", "affording"], 0, "Not only efficient but also affordable: both adjectives."], ["“Since the bridge was closed, we took the ferry.” This sentence is ______.", ["compound-complex", "simple", "complex", "compound"], 2, "A since-clause (reason) plus one independent clause, so it is complex."], ["Which sentence is a third conditional?", ["If we booked early, we would pay much less money.", "If you book early, you always pay less.", "If we had booked early, we would have paid less.", "If we book early, we will pay much less."], 2, "Third conditional: had + V3 (had booked), would have + V3 (would have paid)."], ["If the company ______ its energy use, it will reduce production costs.", ["had monitored", "monitored", "monitors", "would monitor"], 2, "First conditional (will reduce): if + simple present (monitors)."], ["The students continued their research ______ they had limited access to online sources.", ["so that", "because", "although", "as long as"], 2, "Contrast: they continued in spite of limited access, so although."], ["She would travel more if she ______ afraid of flying.", ["won’t be", "hadn’t been", "isn’t", "weren’t"], 3, "Second conditional (would travel): if + past; weren't is used for all subjects."], ["“The researchers collected the samples, and the laboratory tested them.” This sentence is ______.", ["complex", "compound-complex", "simple", "compound"], 3, "Two independent clauses joined by and, so it is compound."], ["Which of the following is a simple sentence?", ["The students visited the museum because they had an assignment.", "Although it was raining, the students visited the museum.", "The students visited the museum during the school holiday.", "The students visited the museum, and they took notes."], 2, "One clause only; \"during the school holiday\" is a phrase, not a clause."], ["Students can submit the essay by email or ______.", ["to the portal using", "through the portal", "they use the portal", "the portal is used"], 1, "Parallel prepositional phrases: by email or through the portal."], ["“I didn’t break the rules,” the athlete said. → The athlete ______ breaking the rules.", ["denied", "admitted", "suggested", "promised"], 0, "\"I didn't…\" is a denial: deny + -ing."], ["“We are preparing a report on plastic waste,” the students said. → The students said that they ______ a report on plastic waste.", ["were preparing", "will be preparing", "have prepared", "are preparing"], 0, "After said, are preparing becomes were preparing."], ["The village ______ the traditional weaving workshop took place attracts many visitors.", ["whose", "where", "which", "whom"], 1, "A place followed by a complete clause (the workshop took place), so where."], ["Which of the following is a compound-complex sentence?", ["Dian woke up very early, but she stayed in bed until seven.", "When the alarm rang, Dian woke up and stayed in bed.", "When the alarm rang, Dian woke up, but she stayed in bed.", "Dian stayed in bed because she was very tired today."], 2, "A when-clause plus two independent clauses joined by but, so it is compound-complex."], ["If the researchers had collected more data, they ______ stronger conclusions.", ["will reach", "would reach", "would have reached", "would have been reach"], 2, "Third conditional (had collected): would have + V3 (would have reached)."], ["There is ______ evidence that the “eco-friendly” label is true, so consumers should be careful.", ["a few", "a number of", "little", "many"], 2, "Evidence is uncountable; little = almost none, which matches \"consumers should be careful\"."], ["“Have you submitted the assignment?” the lecturer asked. → The lecturer asked whether we ______ the assignment.", ["have submitted", "submit", "had submitted", "will submit"], 2, "Have submitted becomes had submitted after asked."], ["The museum displays a ______ vase from the Ming dynasty.", ["Chinese round old valuable", "old valuable Chinese round", "round Chinese old valuable", "valuable old round Chinese"], 3, "Opinion (valuable) → age (old) → shape (round) → origin (Chinese)."], ["The collector owns a ______ painting from the nineteenth century.", ["French small beautiful antique", "beautiful antique small French", "beautiful small antique French", "antique French beautiful small"], 2, "Opinion (beautiful) → size (small) → age (antique) → origin (French)."], ["Nobody knows ______ the old manuscript was hidden for so long.", ["who", "why", "which", "what"], 1, "The clause is complete and asks for a reason, so why."], ["Only ______ students finished the reading early, so most of them needed extra time.", ["a little", "a few", "much", "a great deal of"], 1, "Students is countable; a few = a small number. A little and a great deal of are for uncountable nouns."], ["She bought a ______ bag at the market in Yogyakarta.", ["beautiful small brown leather", "leather small brown beautiful", "brown big small leather", "small beautiful leather brown"], 0, "Opinion (beautiful) → size (small) → color (brown) → material (leather)."], ["Which sentence uses the correct adjective order?", ["My uncle drives an old ugly green car.", "My uncle drives an ugly green old car.", "My uncle drives an ugly old green car.", "My uncle drives a green old ugly car."], 2, "Opinion (ugly) → age (old) → color (green)."], ["The artisan displayed a ______ necklace at the cultural exhibition.", ["beautiful old Italian silver", "old Italian beautiful silver", "Italian silver beautiful old", "silver beautiful old Italian"], 0, "Opinion (beautiful) → age (old) → origin (Italian) → material (silver)."], ["If I ______ the president, I would invest more in renewable energy.", ["will be", "had been", "were", "am"], 2, "Second conditional for an imaginary situation: If I were…"], ["Which of the following is a simple sentence?", ["Many young people learn English online because it is cheaper.", "Many young people learn English online, so they need good internet.", "Because it is cheap, many young people learn English online, and they enjoy it.", "Many young people in Japan and Korea learn English online."], 3, "One clause only; \"in Japan and Korea\" is a phrase."], ["Grandma kept her old letters in a ______ box.", ["lovely small wooden jewelry", "small lovely jewelry wooden", "wooden lovely small jewelry", "jewelry small lovely wooden"], 0, "Opinion (lovely) → size (small) → material (wooden) → purpose (jewelry)."], ["The tour guide was friendly, patient, and ______.", ["had knowledge", "knowledgeable", "with knowledge", "knew a lot"], 1, "Parallel adjectives: friendly, patient, knowledgeable."], ["Neither the map nor ______ was useful in the thick forest.", ["to use a compass", "compass using", "the compass", "we used the compass"], 2, "Neither … nor joins two noun phrases: the map, the compass."], ["Kediri is the city ______ we interviewed twelve elders about the Javanese language.", ["who", "whose", "where", "which"], 2, "A place followed by a complete clause (we interviewed twelve elders), so where."], ["The woman ______ designed the community garden received an award.", ["where", "who", "which", "whose"], 1, "A person followed by a verb (designed), so who."], ["“The library was quiet, yet many students were studying there.” This sentence is ______.", ["simple", "compound-complex", "complex", "compound"], 3, "Two independent clauses joined by yet, so it is compound."], ["“The children played in the yard until sunset.” This sentence is ______.", ["compound-complex", "complex", "compound", "simple"], 3, "One clause; \"until sunset\" is a phrase, so it is simple."], ["Reading poetry is often harder than ______ short stories.", ["read", "to reading", "reading", "to read"], 2, "Compare like with like: reading poetry vs. reading short stories."], ["Which sentence is NOT parallel?", ["She likes hiking, swimming, and to ride a bike.", "She likes to hike, to swim, and to ride a bike.", "She likes hiking, swimming, and riding a bike.", "She likes to hike, swim, and ride a bike."], 0, "Hiking, swimming, to ride mixes -ing forms with an infinitive. B and D are parallel (D shares one \"to\")."], ["The factory used ______ water during production because the new system reduced waste.", ["less", "a few", "many", "fewer"], 0, "Water is uncountable, so less (fewer is for countable nouns)."], ["If I ______ more free time, I would volunteer at the community center.", ["had", "will have", "had had", "have"], 0, "Second conditional (would volunteer): if + past (had)."], ["Which sentence uses the correct adjective order?", ["We bought a new cheap red sleeping bag.", "We bought a cheap new red sleeping bag.", "We bought a cheap red sleeping new bag.", "We bought a red new cheap sleeping bag."], 1, "Opinion (cheap) → age (new) → color (red) → purpose (sleeping)."], ["“Although the campaign was expensive, it attracted few new customers.” This sentence is ______.", ["complex", "compound-complex", "compound", "simple"], 0, "An although-clause plus one independent clause, so it is complex."], ["“Because the road was flooded, the delivery arrived late.” This sentence is ______.", ["simple", "complex", "compound", "compound-complex"], 1, "A because-clause plus one independent clause, so it is complex."], ["Researchers still do not know ______.", ["why does methane appear on Mars", "methane why appears on Mars", "why appears methane on Mars", "why methane appears on Mars"], 3, "A noun clause uses statement word order: why methane appears."], ["The volunteers packed the bottles into two ______ boxes.", ["square big storage plastic", "big square plastic storage", "plastic big square storage", "big plastic priceless storage"], 1, "Size (big) → shape (square) → material (plastic) → purpose (storage)."], ["The committee has not decided ______ the new policy will begin.", ["when", "does when", "when will", "when does"], 0, "A noun clause uses statement order: when the new policy will begin."], ["The students kept discussing the article ______ the bell had already rung.", ["so that", "in order that", "even though", "unless"], 2, "Contrast: they kept discussing in spite of the bell, so even though."], ["If it ______ tomorrow, the outdoor ceremony will be moved indoors.", ["rains", "will rain", "rained", "had rained"], 0, "First conditional (will be moved): if + simple present (rains)."], ["The hotel lobby has a ______ rug.", ["rectangular Persian old huge", "Persian huge old rectangular", "huge old rectangular Persian", "old rectangular huge Persian"], 2, "Size (huge) → age (old) → shape (rectangular) → origin (Persian)."], ["Which sentence is parallel?", ["The workers wanted fair pay, safe conditions, and shorter hours.", "The workers wanted paying fairly, safe conditions, and shorter hours.", "The workers wanted fair pay, safe conditions, and to have shorter hours.", "The workers wanted fair pay, to be safe, and shorter hours."], 0, "Three noun phrases: fair pay, safe conditions, shorter hours."], ["The workshop taught us how to plan a budget and ______ our expenses.", ["tracking", "tracked", "to tracking", "track"], 3, "How to plan … and (to) track: base verb, parallel with plan."], ["“Where do you live?” the officer asked. → The officer asked me where ______.", ["do I live", "I lived", "I am living", "did I live"], 1, "A reported question uses statement order and backshift: where I lived."], ["There are ______ reliable sources to support the claim, so further research is necessary.", ["few", "a little", "much", "little"], 0, "Sources is countable; few = not many, which matches \"further research is necessary\"."], ["“I will help organize the event,” Maria said. → Maria ______ to help organize the event.", ["promised", "refused", "denied", "suggested"], 0, "\"I will…\" is a promise: promise to + verb."], ["Which sentence is a zero conditional?", ["If you had mixed them, you would have got green.", "If you mixed the paints, you would get green.", "If you mix the paints, you will get green.", "If you mix blue and yellow, you get green."], 3, "Zero conditional for a general fact: present + present (mix, get)."], ["Which of the following is a complex sentence?", ["The tourists took photos while the guide told the story.", "The guide told a story, so the tourists took photos.", "The tourists took photos, and the guide told stories.", "The tourists took many photos during the long walking tour."], 0, "Independent clause plus a while-clause, so it is complex. B and C are compound; D is simple."], ["Which sentence is a first conditional?", ["If the price increases, customers will buy fewer products.", "If they had prepared much earlier, they would have succeeded.", "If I were the manager, I would change the schedule.", "If water reaches zero degrees, it freezes."], 0, "First conditional: if + present (increases), will + base verb (will buy)."], ["“We will finish the survey tomorrow,” they said. → They said that they ______ the survey the next day.", ["will finish", "would finish", "have finished", "are finishing"], 1, "After said, will finish becomes would finish."], ["If the driver had slept enough, he ______ the red light.", ["would notice", "would had been noticing", "will have noticed", "would have noticed"], 3, "Third conditional (had slept): would have + V3 (would have noticed)."], ["“When the audio ended, the students answered the questions, but some needed more time.” This sentence is ______.", ["simple", "complex", "compound-complex", "compound"], 2, "A when-clause plus two independent clauses joined by but, so it is compound-complex."], ["The organization received ______ donations this year than it did last year.", ["fewer", "much", "less", "little"], 0, "Donations is countable and followed by than, so fewer."], ["“Can you help me with the slides?” Rina asked. → Rina asked if I ______ her with the slides.", ["could helped", "can helped", "help", "could help"], 3, "Can becomes could, followed by the base verb (help)."], ["The team will not publish the results ______ the data have been checked twice.", ["whereas", "because", "although", "until"], 3, "The results wait for the checking to be done, so until."], ["The goals of the project are to collect stories, ______, and to share them online.", ["recording interviews", "to record interviews", "recorded interviews", "having recorded interviews"], 1, "Parallel infinitives: to collect, to record, to share."], ["“We are reviewing the trade agreement,” the minister said. → The minister said that they ______ the trade agreement.", ["will be reviewing", "were reviewing", "been reviewed", "be reviewing"], 1, "After said, are reviewing becomes were reviewing."], ["Both the teachers and ______ attended the workshop.", ["parents’ were", "to the parents", "the parents", "for the parents"], 2, "Both … and joins two noun phrases: the teachers, the parents."], ["“The lecturer explained the theory, and the students took notes while she spoke.” This sentence is ______.", ["simple", "compound-complex", "complex", "compound"], 1, "Two independent clauses (joined by and) plus a while-clause, so it is compound-complex."], ["The professor ______ book we reviewed will visit our campus next week.", ["who", "which", "whose", "whom"], 2, "A noun (book) follows and shows possession, so whose."], ["“The minister announced the ban, and nickel prices rose sharply.” This sentence is ______.", ["complex", "compound-complex", "simple", "compound"], 3, "Two independent clauses joined by and, so it is compound."], ["Which sentence uses the correct adjective order?", ["They rented a modern large white house.", "They rented a large modern white house.", "They rented a white large modern house.", "They rented a modern white large house."], 1, "Size (large) → age (modern) → color (white)."], ["The new trade rules created ______ jobs than the government had promised.", ["little", "fewer", "less", "much"], 1, "Jobs is countable and followed by than, so fewer."], ["The farmer ______ land was damaged by the flood received help from the government.", ["which", "where", "whom", "whose"], 3, "A noun (land) follows and shows possession, so whose."], ["The campaign would not have failed if the team ______ their audience better.", ["had understood", "understands", "would understand", "understood"], 0, "Third conditional (would not have failed): had + V3 (had understood)."], ["______ the local residents need is better access to clean water.", ["Who", "Which", "Where", "What"], 3, "\"What the local residents need\" is a noun clause used as the subject (= the thing that)."], ["The café serves its coffee in ______ cups.", ["white tiny ceramic Turkish", "tiny white Turkish ceramic", "Turkish tiny white ceramic", "ceramic Turkish white tiny"], 1, "Size (tiny) → color (white) → origin (Turkish) → material (ceramic)."], ["Which sentence uses parallel structure?", ["The app lets users record, editing, and share videos.", "The app lets users recording, edit, and share videos.", "The app lets users record, edit, and sharing videos.", "The app lets users record, edit, and share videos."], 3, "Three base verbs: record, edit, share."]]};
+const L="ABCD";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+// a quiz block: items = [question, opts, correctIdx, explanation]
+function quiz(box,items,id){
+  box.innerHTML=`<div class="tally" id="${id}-t"></div><div id="${id}-q"></div>`;
+  const qb=box.querySelector(`#${id}-q`);
+  let right=0,done=0;
+  function tally(){box.querySelector(`#${id}-t`).innerHTML=`<span>Score: <b>${right}</b> / ${done} answered (of ${items.length})</span><button class="btn small" type="button">Start again</button>`;
+    box.querySelector(`#${id}-t button`).onclick=()=>quiz(box,typeof items.regen==="function"?items.regen():items,id);}
+  items.forEach((it,i)=>{
+    const d=document.createElement("div");d.className="q";
+    d.innerHTML=`<div class="qt"><span class="n">${i+1}.</span>${it[0]}</div>`+it[1].map((o,j)=>`<label class="opt"><input type="radio" name="${id}-${i}" value="${j}"><span class="l">${L[j]}.</span><span>${esc(o)}</span></label>`).join("")+`<div class="fb"></div>`;
+    d.addEventListener("change",e=>{
+      if(d.classList.contains("done"))return;
+      const pick=+e.target.value,ok=pick===it[2];d.classList.add("done");done++;if(ok)right++;
+      d.querySelectorAll("input").forEach(x=>x.disabled=true);
+      d.querySelectorAll(".opt").forEach((l,j)=>{l.classList.add("locked");if(j===it[2])l.classList.add("good");else if(j===pick)l.classList.add("bad");});
+      d.querySelector(".fb").innerHTML=`<span class="v ${ok?"ok":"no"}">${ok?"✓ Correct.":"✗ Not quite."}</span>Answer: <b>${L[it[2]]}</b>. ${esc(it[3])}`;
+      tally();});
+    qb.appendChild(d);});
+  tally();
+}
+function vocabItems(list){
+  const make=()=>{const it=shuffle(list).map(([w,m])=>{const others=shuffle(list.filter(x=>x[0]!==w)).slice(0,3).map(x=>x[1]);const opts=shuffle([m,...others]);return [`<b>${esc(w)}</b> means…`,opts,opts.indexOf(m),`${w} = ${m}.`];});it.regen=make;return it;};
+  return make();
+}
+function vocabList(list){return `<div class="vocab">${list.map(([w,m])=>`<div><b>${esc(w)}</b><span>${esc(m)}</span></div>`).join("")}</div>`;}
+function esqItems(list){return list.map(q=>[esc(q[0]),q[1],q[2],q[3]]);}
+function buildPart(el,title,vocab,mainHtml,qs,id){
+  el.innerHTML=`<h2>${title}</h2><div class="step">Step 1 · Vocabulary</div>${vocabList(vocab)}<div class="step">Step 2 · Vocabulary practice</div><div id="${id}v"></div><div class="step">Step 3 · ${id[0]==="L"?"Listening":"Reading"} practice</div>${mainHtml}<div id="${id}m"></div>`;
+  quiz(el.querySelector(`#${id}v`),vocabItems(vocab),id+"v");
+  quiz(el.querySelector(`#${id}m`),esqItems(qs),id+"m");
+}
+buildPart(document.getElementById("L1"),"Audio 1",D.V[0],`<p>Play the audio, then answer the questions.</p><audio controls preload="metadata" src="audio1.mp3"></audio>`,D.L[0],"L1");
+buildPart(document.getElementById("L2"),"Audio 2",D.V[1],`<p>Play the audio, then answer the questions.</p><audio controls preload="metadata" src="audio2.mp3"></audio>`,D.L[1],"L2");
+const pas=p=>`<div class="passage">${p.map(x=>`<p>${esc(x)}</p>`).join("")}</div>`;
+buildPart(document.getElementById("R1"),"Reading 1 · The Moon",D.V[2],pas(D.P[0]),D.R[0],"R1");
+buildPart(document.getElementById("R2"),"Reading 2 · Community Quilting",D.V[3],pas(D.P[1]),D.R[1],"R2");
+quiz(document.getElementById("G"),esqItems(D.G),"G");
+// tabs
+const T={l:"p-l",r:"p-r",g:"p-g",w:"p-w"};
+Object.keys(T).forEach(k=>document.getElementById("t-"+k).onclick=()=>{
+  Object.keys(T).forEach(j=>{document.getElementById("t-"+j).setAttribute("aria-selected",j===k);document.getElementById(T[j]).hidden=j!==k;});
+  document.querySelectorAll("audio").forEach(a=>a.pause());window.scrollTo({top:0});});
+</script>
+<script>
+{
+const W=id=>document.getElementById(id);
+const KEY="fe-writing";
+try{const s=JSON.parse(localStorage.getItem(KEY)||"{}");if(s.t)W("wText").value=s.t;if(s.p)W("wTopic").value=s.p;}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({t:W("wText").value,p:W("wTopic").value}));}catch(e){}};
+const TOPIC={
+ m:["influencer","influencers","brand","brands","advertising","advertisement","advertisements","ads","marketing","social media","consumer","consumers","audience","trust","followers","television","tv","billboard","campaign","customers","promotion"],
+ e:["government","governments","fine","fines","company","companies","greenwashing","environment","environmental","eco-friendly","green","claim","claims","consumer","consumers","label","labels","pollution","sustainable","regulation","regulations","law","laws","penalty"],
+ t:["indonesia","indonesian","domestic","industry","industries","trade","international","rules","wto","export","exports","import","imports","nickel","economy","economic","local","jobs","agreement","agreements","tariff","tariffs","foreign","global"]};
+const STANCE=/\b(should|should not|shouldn't|must|need to|ought to|i (strongly )?(believe|think|agree|disagree)|in my opinion|it is (important|necessary|essential|better))\b/i;
+const CONCL=/^\s*(in conclusion|to conclude|to sum up|in summary|in short|overall|all in all|therefore|thus|finally|to summarize)\b/i;
+const TRANS=["first","firstly","second","secondly","third","finally","moreover","furthermore","in addition","additionally","also","however","on the other hand","although","even though","while","therefore","thus","as a result","consequently","because","since","for example","for instance","such as","in fact","besides","in conclusion","to sum up","similarly","in contrast","nevertheless"];
+const SUBORD=/\b(because|although|even though|though|while|when|whenever|if|unless|since|after|before|until|as soon as|whereas|so that|which|who|whom|whose|that)\b/i;
+const COORD=/,\s*(and|but|or|so|yet|for|nor)\b/i;
+const OVERUSED=["good","bad","very","really","thing","things","a lot","lots of","big","nice","many people","get","got","stuff","so much"];
+const PROPER=["indonesia","indonesian","english","jakarta","asia","europe","america","american","china","chinese","japan","instagram","tiktok","youtube","facebook","google","wto","covid"];
+// [regex, message, fix]
+const RULES=[
+ [/\b(he|she|it|this|that|everyone|everybody|someone|nobody)\s+(go|do|have|make|want|need|think|say|get|give|take|use|help|try|know|become|cause|show|seem|look|come)\b(?!\s+to\b)/gi,"Subject–verb agreement: a singular subject needs a verb ending in -s.","e.g. she goes, it has, everyone wants"],
+ [/\b(they|we|you|people|companies|brands|governments|consumers|influencers|industries|customers|businesses|products|students|countries)\s+(always\s+|often\s+|also\s+|still\s+)?(has|does|is|was|goes|makes|wants|needs|pays|gets|says|buys|uses|takes|gives|helps|causes|shows|believes|thinks|knows|becomes|seems|looks|comes|works|damages|harms|protects|misleads|creates|affects|allows|increases|reduces|leads|provides|supports|encourages|means|tries|spends|chooses|prefers|trusts|follows|sees)\b/gi,"Subject–verb agreement: a plural subject needs a plural verb (no -s).","e.g. they have, people pay, companies make"],
+ [/\b(\w{3,}[^suaiw']s)\s+(is|was|has|does)\b/gi,"Subject–verb agreement: a plural noun needs are / were / have / do.","e.g. the claims are, products have"],
+ [/(?:^|[,;]\s*|\b(?:and|but|because|so|that|if|when|although|since)\s+)(he|she|it|this|that|everyone|everybody|someone|nobody)\s+(damage|harm|protect|mislead|create|affect|pay|buy|work|believe|mean|allow|increase|reduce|lead|provide|support|encourage|cost|depend|matter|change|hurt)\b(?!\s+to\b)/gi,"Subject–verb agreement: a singular subject needs a verb ending in -s.","e.g. it damages, this means"],
+ [/\b(he|she|it)\s+don'?t\b/gi,"Subject–verb agreement: use doesn't with he/she/it.","she doesn't"],
+ [/\bthere is (many|a lot of|several|some|two|three|lots of)\b/gi,"Agreement: use there are before a plural noun.","there are many…"],
+ [/\b(can|could|will|would|should|must|may|might)\s+(to\s+\w+|(?!\w*(?:ss|us|eed|shed|wed|bed|is|ys)\b)\w+(?:ed|s))\b/gi,"After a modal (can, should, must…), use the base verb without to, -s or -ed.","e.g. should fine, can help"],
+ [/\b(can|could|will|would|should|must|may|might)\s+(is|are|was|were|has|had|did|does|went|made|gave|took)\b/gi,"After a modal, use the base verb.","e.g. should be, can have, will go"],
+ [/\b(didn'?t|doesn'?t|don'?t|did not|does not|do not)\s+(went|made|gave|took|had|did|was|were|goes|makes|has|is)\b/gi,"After do/does/did (not), use the base verb.","e.g. didn't go, doesn't make"],
+ [/\b(more|most)\s+(better|worse|bigger|smaller|easier|cheaper|faster|stronger|best|worst)\b/gi,"Double comparative: don't use more/most with -er/-est forms.","better, easier, cheapest"],
+ [/\b(informations|advices|knowledges|evidences|equipments|researches|furnitures|homeworks|feedbacks|peoples)\b/gi,"Uncountable noun: it has no plural -s.","information, advice, evidence…"],
+ [/\b(a)\s+([aeiou]\w+)/gi,"Article: use an before a vowel sound.","an example, an important…"],
+ [/\b(an)\s+([bcdfgjklmnpqrstvwxyz]\w+)/gi,"Article: use a before a consonant sound.","a company, a big…"],
+ [/\b(is|are|was|were)\s+(depend|agree|disagree|exist|happen|consist|belong)\b/gi,"Wrong verb form: these verbs don't use be.","it depends, I agree"],
+ [/\b(the|a|an)\s+(the|a|an)\b/gi,"Repeated article.","remove one"],
+ [/\b(\w+)\s+\1\b/gi,"Repeated word.","remove one"],
+ [/\b(more|less)\s+(\w+)\s+then\b/gi,"Use than (comparison), not then (time).","more effective than"],
+ [/\b(could|should|would|must)\s+of\b/gi,"Use have, not of.","should have"],
+ [/\b(its)\s+(is|was|a|an|the|very|not|important|necessary|clear|true)\b/gi,"its = possessive; it's = it is.","it's important"],
+];
+const NOUNEXC=/^(this|his|news|its|was|has|does|is|thus|plus|always|perhaps|sometimes|nowadays|besides|towards|afterwards|ones|politics|economics|physics|mathematics|series|species|means)$/i;
+const ARTEXC=/^(an?)\s+(uni\w*|use\w*|user\w*|usual\w*|euro\w*|one\w*|once|hour\w*|honest\w*|honou?r\w*|heir)/i;
+function sentences(p){return (p.match(/[^.!?]+(?:[.!?]+|$)/g)||[]).map(s=>s.trim()).filter(s=>/[A-Za-z]/.test(s));}
+function paras(t){return t.split(/\n+/).map(x=>x.trim()).filter(Boolean);}
+function count(){const t=W("wText").value;const P=paras(t),S=P.flatMap(sentences),w=(t.match(/\b[\w'’-]+\b/g)||[]).length;
+ W("wCount").innerHTML=`<span><b>${w}</b> words</span><span><b>${S.length}</b> sentences</span><span><b>${P.length}</b> paragraphs</span>`;save();}
+W("wText").addEventListener("input",count);W("wTopic").addEventListener("change",save);count();
+const li=(ok,txt)=>`<li><span class="${ok?"ok":"no"}">${ok?"✓":"✗"}</span> ${txt}</li>`;
+const band=(n,label,desc)=>`<div class="bandrow"><span class="bn b${n}">${n}</span><div><b>${label}</b><br><span class="muted">${desc}</span></div></div>`;
+W("wClear").onclick=()=>{W("wText").value="";W("wOut").innerHTML="";count();};
+W("wCheck").onclick=()=>{
+ const t=W("wText").value.replace(/\r/g,"");const P=paras(t);const SP=P.map(sentences);const S=SP.flat();
+ if(S.length<3){W("wOut").innerHTML=`<p class="warn">Write your essay first (at least a few sentences).</p>`;return;}
+ const low=t.toLowerCase();
+ // instructions
+ const nS=S.length,nP=P.length,minP=Math.min(...SP.map(x=>x.length));
+ const thesis=SP[0]&&SP[0].some(s=>STANCE.test(s));
+ const concl=P.length>=3&&CONCL.test(P[P.length-1]);
+ const conclStance=P.length>=3&&STANCE.test(P[P.length-1]);
+ const kw=TOPIC[W("wTopic").value].filter(k=>new RegExp("\\b"+k.replace(/\s/g,"\\s")+"\\b","i").test(low));
+ const trans=TRANS.filter(k=>new RegExp("\\b"+k+"\\b","i").test(low));
+ const counter=/\b(some people|others|opponents|critics)\s+(may\s+)?(argue|say|believe|think|claim)|\bon the other hand\b|\balthough\b|\beven though\b|\bhowever\b/i.test(low);
+ const example=/\b(for example|for instance|such as|according to|research|study|studies|data|survey|percent|%)/i.test(low);
+ // grammar
+ const errs=[];const errSent=new Set();
+ S.forEach((s,i)=>{RULES.forEach(([re,msg,fix])=>{re.lastIndex=0;let m;while((m=re.exec(s))){if(/Article/.test(msg)&&ARTEXC.test(m[0]))continue;if(/plural noun needs/.test(msg)&&NOUNEXC.test(m[1]))continue;if(/Article: use an/.test(msg)&&/^a\s+(one|u[bcdfgklmnprst][aeiou]|eu)/i.test(m[0]))continue;errs.push({i,q:m[0],msg,fix});errSent.add(i);}});
+   if(/\bif\b[^,]*\bwill\b[^,]*,/i.test(s)){errs.push({i,q:s.slice(0,50)+"…",msg:"Conditional: don't use will in the if-clause.",fix:"If it rains, we will stay."});errSent.add(i);}
+   else if(/\bif\b/i.test(s)&&/\bwould\b/i.test(s)&&!/\bif\b[^.]*\b(were|had|did|was|could|knew|went|made|chose|took|gave|got|saw|came|found|spent|paid|bought|thought|became|began|left|kept|lost|put|sold|told|understood|won|wrote|ran|met|brought|built|felt|heard|held|meant|sent|stood|taught|cut|let|set|\w+ed)\b/i.test(s)){errs.push({i,q:s.slice(0,50)+"…",msg:"Conditional: would needs a past verb in the if-clause (second conditional), or use will with a present verb (first conditional).",fix:"If governments acted, … would …"});errSent.add(i);}
+   if(s.split(/\s+/).length>40){errs.push({i,q:s.slice(0,60)+"…",msg:"Very long sentence (over 40 words): possibly a run-on. Split it into two sentences.",fix:""});errSent.add(i);}
+   if(s.split(/\s+/).length<4&&!/[?]$/.test(s)){errs.push({i,q:s,msg:"Very short sentence: possibly a fragment (no complete subject + verb).",fix:""});errSent.add(i);}
+ });
+ // punctuation & capitalization
+ const pc=[];
+ S.forEach((s,i)=>{if(/^[a-z]/.test(s))pc.push({q:s.slice(0,40),msg:"Sentence should start with a capital letter."});});
+ (t.match(/(^|[\s(])i(?=[\s,.'’!?])/g)||[]).forEach(()=>pc.push({q:"i",msg:"The pronoun I is always a capital letter."}));
+ P.forEach(p=>{if(!/[.!?]["”’)]?$/.test(p))pc.push({q:p.slice(-30),msg:"Paragraph doesn't end with a full stop, question mark or exclamation mark."});});
+ (t.match(/\s+[,.;:!?]/g)||[]).forEach(m=>pc.push({q:m.trim(),msg:"No space before punctuation."}));
+ (t.match(/[,;:][A-Za-z]|[a-z][.!?][A-Z]/g)||[]).forEach(m=>pc.push({q:m,msg:"Add a space after punctuation."}));
+ (t.match(/[,.!?]{2,}/g)||[]).filter(m=>m!=="...").forEach(m=>pc.push({q:m,msg:"Double punctuation."}));
+ PROPER.forEach(n=>{const re=new RegExp("\\b"+n+"\\b","g");(t.match(re)||[]).forEach(()=>pc.push({q:n,msg:"Proper noun needs a capital letter."}));});
+ S.forEach(s=>{if(/^(however|therefore|moreover|furthermore|for example|for instance|in conclusion|in addition|first|second|finally|as a result)\s+[a-z]/i.test(s))pc.push({q:s.split(/\s+/).slice(0,2).join(" "),msg:"Put a comma after an opening transition word (e.g. However, …)."});});
+ // variety
+ const complex=S.filter(s=>SUBORD.test(s)).length,compound=S.filter(s=>COORD.test(s)).length;
+ const words=(low.match(/\b[a-z'’-]+\b/g)||[]);const content=words.filter(w=>w.length>3);
+ const ttr=content.length?new Set(content).size/content.length:0;
+ const freq={};content.forEach(w=>freq[w]=(freq[w]||0)+1);
+ const reps=Object.entries(freq).filter(([w,c])=>c>=5&&!TOPIC[W("wTopic").value].includes(w)&&!["that","this","they","their","with","have","from","will","should","because","which","more","also","these","there","them","what","when","were","been","would"].includes(w)).sort((a,b)=>b[1]-a[1]);
+ const over=OVERUSED.map(w=>[w,(low.match(new RegExp("\\b"+w+"\\b","g"))||[]).length]).filter(x=>x[1]>=2);
+ // bands
+ const pctErr=errSent.size/nS*100;
+ const gB=errs.length<=7&&complex+compound>=3?4:errs.length<=15&&pctErr<40?3:pctErr<=50?2:1;
+ const pB=pc.length<3?4:pc.length<=8?3:(pc.length/nS*100)<60?2:1;
+ const vB=ttr>=.62&&over.length===0?4:ttr>=.5&&over.length<=2?3:ttr>=.4?2:1;
+ const oScore=(nP===3)+(minP>=3)+(concl)+(trans.length>=5)+(trans.length>=8);
+ const oB=oScore>=5?4:oScore>=4?3:oScore>=2?2:1;
+ const cScore=(kw.length>=4)+(thesis)+(example)+(counter)+(conclStance)+(nS>=15);
+ const cB=cScore>=6?4:cScore>=4?3:cScore>=2?2:1;
+ const esc2=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ let h=`<div class="step">1 · Instructions</div><ul class="chk">`+
+  li(nS>=15,`At least 15 sentences: you wrote <b>${nS}</b>.`)+
+  li(nP===3,`Three paragraphs (introduction – body – conclusion): you wrote <b>${nP}</b>.${nP===1?" Press Enter between paragraphs.":""}`)+
+  li(nP>0&&minP>=3,`Proper paragraphs: each has at least 3 sentences${nP?` (shortest: ${minP})`:""}.`)+
+  li(thesis,`Your introduction states a clear position (thesis), e.g. "… should …" or "I believe …".`)+
+  li(concl,`Your conclusion begins with a closing signal (In conclusion / To sum up …).`)+
+  li(kw.length>=4,`Stays on the chosen topic: ${kw.length} topic words found${kw.length?` (${esc2(kw.slice(0,8).join(", "))})`:""}.`)+`</ul>`;
+ h+=`<div class="step">2 · Rubric estimate</div><p class="muted">Automatic estimate only. The page counts patterns; it can't judge ideas or catch every error, so your lecturer's grade may differ.</p>`+
+  band(cB,"Content & Ideas",`Position stated: ${thesis?"yes":"no"} · examples/evidence: ${example?"yes":"no"} · opposing view answered: ${counter?"yes":"no"} · position restated in conclusion: ${conclStance?"yes":"no"}. Ask yourself: are my reasons insightful and well developed?`)+
+  band(oB,"Organization & Coherence",`${nP} paragraphs · ${trans.length} different linking words${trans.length?` (${esc2(trans.slice(0,8).join(", "))})`:""}.`)+
+  band(gB,"Language Use & Grammar",`${errs.length} possible error(s) found in ${errSent.size} of ${nS} sentences (${Math.round(pctErr)}%) · sentence variety: ${complex} complex, ${compound} compound.`)+
+  band(vB,"Vocabulary",`Word variety: ${Math.round(ttr*100)}% different words${over.length?` · overused: ${esc2(over.map(x=>`"${x[0]}" ×${x[1]}`).join(", "))}`:""}${reps.length?` · repeated often: ${esc2(reps.slice(0,4).map(x=>`"${x[0]}" ×${x[1]}`).join(", "))}`:""}.`)+
+  band(pB,"Capitalization & Punctuation",`${pc.length} possible mistake(s) found.`);
+ const tot=cB+oB+gB+vB+pB;
+ h+=`<p><b>Estimated total: ${tot} / 20</b></p>`;
+ h+=`<div class="step">3 · Grammar to check</div>`+(errs.length?`<ul class="chk">${errs.map(e=>`<li><b>Sentence ${e.i+1}:</b> "<mark>${esc2(e.q)}</mark>": ${esc2(e.msg)}${e.fix?` <span class="muted">(${esc2(e.fix)})</span>`:""}</li>`).join("")}</ul>`:`<p>No common errors found. Still re-read each sentence: the page can't catch every mistake.</p>`);
+ h+=`<div class="step">4 · Capitalization & punctuation</div>`+(pc.length?`<ul class="chk">${pc.map(e=>`<li>"<mark>${esc2(e.q)}</mark>": ${esc2(e.msg)}</li>`).join("")}</ul>`:`<p>No mistakes found.</p>`);
+ h+=`<div class="step">5 · Check yourself (the page can't judge these)</div><ul class="chk self">
+  <li><label><input type="checkbox"> My reasons are relevant, clear and explained with examples.</label></li>
+  <li><label><input type="checkbox"> Each paragraph has one main idea, starting with a topic sentence.</label></li>
+  <li><label><input type="checkbox"> I used different sentence types (simple, compound, complex).</label></li>
+  <li><label><input type="checkbox"> My word choice is precise; I avoided repeating the same words.</label></li>
+  <li><label><input type="checkbox"> I used course grammar correctly (conditionals, relative clauses, parallel lists, reported speech).</label></li>
+ </ul>`;
+ W("wOut").innerHTML=h;W("wOut").scrollIntoView({behavior:"smooth",block:"start"});
+};
+}
+
+</script>
+</body>
+</html>
